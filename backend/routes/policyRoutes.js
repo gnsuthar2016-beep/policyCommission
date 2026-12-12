@@ -601,10 +601,12 @@ router.get('/api/policies/export', async (req, res) => {
       ],
       order: [['createdAt', 'DESC']]
     });
+    await addCustomerMobileNumbers(policies);
 
     const rows = policies.map((policy) => ({
       id: policy.id,
       customerName: policy.customerName,
+      mobileNumber: policy.getDataValue('customerMobileNumber') || '',
       policyType: policy.policyType,
       policyNumber: policy.policyNumber,
       referenceName: policy.referenceName,
